@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy 1 Month ❤️</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+
+    .container {
+        text-align: center;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 3rem;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    h2 {
+        margin-top: 10px;
+        font-weight: 300;
+        opacity: 0;
+        animation: fadeIn 2s ease-in-out forwards;
+        animation-delay: 1s;
+    }
+
+    button {
+        margin-top: 30px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        background: white;
+        color: #ff5e78;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        background: #ffe3e8;
+    }
+
+    .message {
+        margin-top: 20px;
+        font-size: 1.2rem;
+        opacity: 0;
+        transition: 1s;
+    }
+
+    .show {
+        opacity: 1;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        transform: rotate(45deg);
+        animation: floatUp linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        border-radius: 50%;
+    }
+
+    .heart::before {
+        top: -10px;
+        left: 0;
+    }
+
+    .heart::after {
+        left: -10px;
+        top: 0;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(100vh) rotate(45deg);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh) rotate(45deg);
+            opacity: 0;
+        }
+    }
+
+    /* Sprinkles */
+    .sprinkle {
+        position: absolute;
+        width: 5px;
+        height: 10px;
+        background: white;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        0% {
+            transform: translateY(-10vh) rotate(0deg);
+        }
+        100% {
+            transform: translateY(110vh) rotate(360deg);
+        }
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy One Month ❤️</h1>
+    <h2>To the most special person in my life</h2>
+
+    <button onclick="showMessage()">Click for Surprise 💌</button>
+
+    <div class="message" id="msg">
+        This one month with you has been nothing short of magical ✨<br><br>
+        Every moment, every smile, every little thing about you…<br>
+        I appreciate it more than words can say ❤️<br><br>
+        Here's to many more months together 💕
+    </div>
+</div>
+
+<script>
+    function showMessage() {
+        document.getElementById("msg").classList.add("show");
+    }
+
+    // Generate hearts
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        heart.style.opacity = Math.random();
+        document.body.appendChild(heart);
+    }
+
+    // Generate sprinkles
+    for (let i = 0; i < 50; i++) {
+        let sprinkle = document.createElement("div");
+        sprinkle.classList.add("sprinkle");
+        sprinkle.style.left = Math.random() * 100 + "vw";
+        sprinkle.style.animationDuration = (2 + Math.random() * 3) + "s";
+        sprinkle.style.background = `hsl(${Math.random()*360}, 100%, 75%)`;
+        document.body.appendChild(sprinkle);
+    }
+</script>
+
+</body>
+</html>
