@@ -24,6 +24,7 @@
     .container {
         text-align: center;
         z-index: 2;
+        padding: 20px;
     }
 
     h1 {
@@ -57,8 +58,9 @@
     }
 
     .message {
-        margin-top: 20px;
+        margin-top: 25px;
         font-size: 1.2rem;
+        line-height: 1.6;
         opacity: 0;
         transition: 1s;
     }
@@ -113,7 +115,6 @@
         position: absolute;
         width: 5px;
         height: 10px;
-        background: white;
         animation: fall linear infinite;
     }
 
@@ -136,16 +137,19 @@
 <body>
 
 <div class="container">
-    <h1>Happy One Month ❤️</h1>
-    <h2>To the most special person in my life</h2>
+    <h1>Happy One Month Sami ❤️</h1>
+    <h2>My baby, my buggu, my lovie dovie 💕</h2>
 
     <button onclick="showMessage()">Click for Surprise 💌</button>
 
     <div class="message" id="msg">
-        This one month with you has been nothing short of magical ✨<br><br>
-        Every moment, every smile, every little thing about you…<br>
-        I appreciate it more than words can say ❤️<br><br>
-        Here's to many more months together 💕
+        Hey baby ❤️<br><br>
+        It's already been one month with you, Sami… and honestly it feels so special 🥹✨<br><br>
+        Every little moment with you makes me happy, my buggu…<br>
+        You make everything feel better just by being there 💕<br><br>
+        My lovie dovie, I really hope we stay like this forever ❤️<br>
+        I want us to keep celebrating not just this… but all 12 anniversaries this year together 🥰<br><br>
+        And many more months… years… everything with you 💖
     </div>
 </div>
 
@@ -154,7 +158,7 @@
         document.getElementById("msg").classList.add("show");
     }
 
-    // Generate hearts
+    // Hearts
     for (let i = 0; i < 20; i++) {
         let heart = document.createElement("div");
         heart.classList.add("heart");
@@ -164,8 +168,8 @@
         document.body.appendChild(heart);
     }
 
-    // Generate sprinkles
-    for (let i = 0; i < 50; i++) {
+    // Sprinkles
+    for (let i = 0; i < 60; i++) {
         let sprinkle = document.createElement("div");
         sprinkle.classList.add("sprinkle");
         sprinkle.style.left = Math.random() * 100 + "vw";
